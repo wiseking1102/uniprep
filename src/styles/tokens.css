@@ -1,42 +1,43 @@
 /*
  * Colour tokens. Every colour in the app comes from this file.
- * Character: StudyFlect's own. Violet and coral on soft lavender, plum for
- * dark sections, chunky pressable controls, no neon.
+ * Character: StudyFlect's own. Graphite, white and one electric blue, matching
+ * the desk photography; chunky pressable controls, no neon.
  */
 :root {
-  --ink: #1c1533;
-  --ink-muted: #635d7a;
-  --page: #f8f6ff;
+  --ink: #111318;
+  --ink-muted: #565b66;
+  --page: #f6f6f4;
   --surface: #ffffff;
-  --surface-muted: #f0ecfd;
-  --primary: #5b35d5;
-  --primary-hover: #4a27bd;
-  --primary-tint: #efeaff;
-  --border: #dcd6ef;
-  --border-strong: #8a83a3;
+  --surface-muted: #ececea;
+  --primary: #1f5eff;
+  --primary-hover: #1747cc;
+  --primary-tint: #e8efff;
+  --border: #dcdcd8;
+  --border-strong: #82848b;
   --success: #16803d;
   --error: #b42318;
   --teal: #0f766e;
-  --amber: #ff8a65;
-  --amber-tint: #fff0ea;
-  --amber-ink: #8a2c10;
-  --inverse-surface: #1c1533;
+  --amber: #8fb4ff;
+  --amber-tint: #ececea;
+  --amber-ink: #1747cc;
+  --inverse-surface: #111318;
   --inverse-ink: #f5f5f7;
   --inverse-muted: #a1a1a6;
-  --focus-ring: #5b35d5;
-  --brand-deep: #1b1040;
-  --brand-night: #2b1a63;
-  --brand-mist: #d3caf7;
+  --focus-ring: #1f5eff;
+  --brand-deep: #111318;
+  --brand-night: #242833;
+  --brand-mist: #c9ced9;
+  --wall: #f2f1ed;
   --paper: #fbf7ee;
-  --accent-lip: #c9542f;
-  --primary-lip: #3a1f9a;
-  --tint-teal: #e2f3f0;
+  --accent-lip: #5a86e0;
+  --primary-lip: #10399f;
+  --tint-teal: #ecece9;
   --paper-edge: #d9d0bb;
-  --cover-blue: #5b35d5;
-  --cover-teal: #0d7464;
-  --cover-wine: #b0285a;
-  --cover-plum: #2d4bc0;
-  --cover-amber: #ff8a65;
+  --cover-blue: #1f5eff;
+  --cover-teal: #242833;
+  --cover-wine: #1747cc;
+  --cover-plum: #15307a;
+  --cover-amber: #8fb4ff;
   --overlay: rgba(29, 29, 31, 0.4);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   --shadow-overlay: 0 12px 48px rgba(0, 0, 0, 0.18);

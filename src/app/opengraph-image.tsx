@@ -9,12 +9,12 @@ export const alt = PRODUCT_NAME;
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#1b1040", color: "#ffffff" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#111318", color: "#ffffff" }}>
         <svg width="180" height="240" viewBox={MARK_VIEWBOX}>
           <path fill="#ffffff" fillRule="evenodd" d={MARK_PATH} />
         </svg>
         <div style={{ fontSize: 76, marginTop: 30 }}>{PRODUCT_NAME}</div>
-        <div style={{ fontSize: 30, marginTop: 12, color: "#ff8a65" }}>{TAGLINE}</div>
+        <div style={{ fontSize: 30, marginTop: 12, color: "#8fb4ff" }}>{TAGLINE}</div>
       </div>
     ),
     size,

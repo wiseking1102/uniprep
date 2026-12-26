@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { BookOpen, ChevronRight, ClipboardCheck, ListChecks, NotebookPen } from "lucide-react";
 import { Bookshelf } from "@/components/marketing/bookshelf";
@@ -24,59 +24,62 @@ const FEATURES = [
   { href: "/how-it-works", icon: NotebookPen, colour: "--cover-plum", title: "Revision list", body: "Your mistakes collect in one place with a next task." },
 ];
 
+const HERO = { alt: "", sizes: "100vw", priority: true, quality: 75 };
+const { props: wide } = getImageProps({ ...HERO, src: "/media/hero-desk-wide.jpg", width: 2400, height: 1348 });
+const { props: tall } = getImageProps({ ...HERO, src: "/media/hero-desk-tall.jpg", width: 1348, height: 2400 });
+
 export default function LandingPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brand-deep lg:min-h-[46rem]">
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[64%]">
-          <Image
-            src="/media/hero-exam-v2.jpg"
-            alt="A student taking a sample StudyFlect exam on a computer in a test centre"
-            fill
-            priority
-            sizes="(min-width: 1024px) 64vw, 100vw"
-            className="object-cover object-[60%_55%]"
-          />
+      <ScrollScene mode="pin">
+        <section className="hero-screen">
+          <picture className="hero-photo block">
+            <source media="(orientation: landscape)" srcSet={wide.srcSet} sizes={wide.sizes} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- art-directed via getImageProps */}
+            <img {...tall} fetchPriority="high" loading="eager" alt="A student at a white desk taking a sample StudyFlect exam on a computer" />
+          </picture>
           <div aria-hidden="true" className="hero-fade" />
-        </div>
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col justify-center px-5 pb-12 pt-4 lg:min-h-[46rem] lg:py-24">
-          <div className="max-w-xl lg:max-w-[28rem]">
-            <p className="text-[0.9375rem] font-semibold text-[var(--cover-amber)]">Computer-based UTME practice</p>
-            <h1 className="mt-3 text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+          <div className="hero-copy relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-[4svh] text-center">
+            <h1 className="hero-title font-extrabold tracking-[-0.045em] text-ink">
               {"Practise like it is exam day.".split(" ").map((word, index) => (
                 <Fragment key={index}>
                   <span className="word" style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
                 </Fragment>
               ))}
             </h1>
-            <p className="measure mt-5 text-[1.125rem] leading-relaxed text-brand-mist">
-              Full mocks on a screen that matches the CBT interface, a review of every option, and a dashboard that tells you what to study next.
+            <p className="mt-4 max-w-xl text-[1.0625rem] leading-snug text-ink-muted">
+              Computer-based UTME mocks, every option explained, and what to study next.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href="/sign-up" size="lg" variant="accent">Start with a free sample</ButtonLink>
-              <Link href="/how-it-works" className="inline-flex min-h-12 items-center text-[1.0625rem] font-medium text-white hover:underline">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5">
+              <ButtonLink href="/sign-up" size="lg">Start free</ButtonLink>
+              <Link href="/how-it-works" className="inline-flex min-h-12 items-center font-semibold text-ink hover:underline">
                 See how a mock runs
                 <ChevronRight aria-hidden="true" className="ml-0.5 size-4" />
               </Link>
             </div>
-            <p className="mt-5 text-[0.8125rem] text-brand-mist">No NIN, no registration details, no promises about scores.</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section aria-label="What you can do" className="bg-surface px-5 py-12">
-        <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature) => (
-            <li key={feature.title} className="rise">
-              <Link href={feature.href} className="lift flex h-full min-h-40 flex-col gap-3 rounded-[20px] p-6 text-white" style={{ background: `var(${feature.colour})` }}>
-                <feature.icon aria-hidden="true" className="size-8 text-[var(--cover-amber)]" />
-                <span className="text-[1.25rem] font-bold leading-tight">{feature.title}</span>
-                <span className="text-[0.9375rem] leading-relaxed">{feature.body}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-labelledby="features" className="relative z-10 flex min-h-[calc(100svh-3.25rem)] items-center bg-brand-deep px-5 py-16">
+          <div className="mx-auto w-full max-w-6xl">
+            <h2 id="features" className="rise text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.98] tracking-[-0.04em] text-white">
+              Everything exam day asks of you.
+            </h2>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FEATURES.map((feature) => (
+                <li key={feature.title} className="rise">
+                  <Link href={feature.href} className="lift flex h-full min-h-40 flex-col gap-3 rounded-[20px] border border-white/15 p-6 text-white" style={{ background: `var(${feature.colour})` }}>
+                    <feature.icon aria-hidden="true" className="size-8 text-[var(--cover-amber)]" />
+                    <span className="text-[1.25rem] font-bold leading-tight">{feature.title}</span>
+                    <span className="text-[0.9375rem] leading-relaxed">{feature.body}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[0.8125rem] text-brand-mist">No NIN, no registration details, no promises about scores.</p>
+          </div>
+        </section>
+      </ScrollScene>
 
       <StoryBook />
 

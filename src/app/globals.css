@@ -153,15 +153,88 @@
 }
 
 /* Edge fade so the hero copy sits on solid navy, not on the photo. */
+/* Full-screen hero: the photo sits under the headline and melts into the next page. */
+.hero-screen {
+  position: sticky;
+  top: 3rem;
+  height: calc(100svh - 3rem);
+  min-height: 36rem;
+  overflow: hidden;
+  background: var(--wall);
+}
+
+@media (min-width: 640px) {
+  .hero-screen {
+    top: 3.25rem;
+    height: calc(100svh - 3.25rem);
+  }
+}
+
+.hero-photo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 60%;
+  transform-origin: 50% 100%;
+  transform: scale(calc(1 + var(--p, 0) * 0.12));
+  mask-image: linear-gradient(to bottom, transparent, black 24%);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
 .hero-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--brand-deep) 0%, transparent 28%);
+  background: linear-gradient(to top, var(--brand-deep) 0%, transparent 25%);
 }
 
-@media (min-width: 1024px) {
-  .hero-fade {
-    background: linear-gradient(to right, var(--brand-deep) 0%, transparent 34%);
+.hero-copy {
+  opacity: calc(1 - var(--p, 0) * 1.6);
+  transform: translateY(calc(var(--p, 0) * -6rem));
+}
+
+.hero-title {
+  font-size: min(17.5vw, 12.5svh);
+  line-height: 0.92;
+}
+
+/* Landscape: headline on the left, photo filling the right. */
+@media (orientation: landscape) {
+  .hero-photo {
+    inset: 0 0 0 auto;
+    width: 70%;
+    height: 100%;
+    transform-origin: 100% 100%;
+    mask-image: linear-gradient(to right, transparent, black 28%);
+  }
+
+  .hero-photo img {
+    object-position: 62% 100%;
+  }
+
+  .hero-copy {
+    height: 75%;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .hero-copy > p {
+    max-width: 24rem;
+  }
+
+  .hero-copy > div {
+    justify-content: flex-start;
+  }
+
+  .hero-title {
+    max-width: 5.2em;
+    font-size: min(9.6vw, 17svh);
   }
 }
 

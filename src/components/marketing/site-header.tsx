@@ -12,7 +12,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="frosted sticky top-0 z-30 border-b-4 border-[var(--cover-amber)]">
+    <header className="frosted sticky top-0 z-30 border-b border-border">
       <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-13">
         <Link
           href="/"
