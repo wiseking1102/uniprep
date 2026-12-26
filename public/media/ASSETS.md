@@ -1,14 +1,8 @@
 # Media assets manifest
 
-No photographs or illustrations are used in this build. The landing page shows a
-working sample question instead of a screenshot.
+Hero photographs are AI-generated (Seedream) with a mock sample screen composited in.
 
 | Filename | Size | Format | Alt text | Where used |
 |---|---|---|---|---|
-| (none yet) | | | | |
-
-When images are added:
-
-- Use AVIF or WebP, with width and height set.
-- Write alt text that states the purpose, not the visual style.
-- Record each file here before use.
+| hero-desk-wide.jpg | 2400x1348 | JPEG | A student at a white desk taking a sample StudyFlect exam on a computer | Landing hero, landscape |
+| hero-desk-tall.jpg | 1348x2400 | JPEG | Same | Landing hero, portrait |

@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import {
   INDEPENDENCE_NOTICE,
   LEGAL_ENTITY,
-  PRODUCT_NAME,
   TAGLINE,
 } from "@/config/brand";
 
@@ -33,9 +33,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-6xl px-5 py-14">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <p className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink">
-              {PRODUCT_NAME}
-            </p>
+            <Logo />
             <p className="measure mt-2 text-[0.8125rem] leading-relaxed text-ink-muted">
               {TAGLINE}
             </p>

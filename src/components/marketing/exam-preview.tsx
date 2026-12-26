@@ -7,7 +7,7 @@ import { Flag } from "lucide-react";
 export function ExamPreview() {
   return (
     <div
-      aria-label="Preview of the UniPrep exam screen"
+      aria-label="Preview of the StudyFlect exam screen"
       role="img"
       className="mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-[24px] bg-surface text-left shadow-[var(--shadow-overlay)] ring-1 ring-black/[0.06]"
     >

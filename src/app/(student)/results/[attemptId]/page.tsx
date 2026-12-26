@@ -61,6 +61,15 @@ export default async function ResultsPage({
         </p>
       </header>
 
+      <div
+        role="img"
+        aria-label={`${result.correct} correct out of ${result.total}`}
+        className="score-ring mx-auto"
+        style={{ "--share": result.total ? (result.correct / result.total) * 100 : 0 } as React.CSSProperties}
+      >
+        <span className="numbers">{result.correct}/{result.total}</span>
+      </div>
+
       <section aria-labelledby="counts">
         <h2 id="counts" className="sr-only">
           Counts

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { PRODUCT_NAME } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -11,15 +12,13 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="frosted sticky top-0 z-30 border-b border-black/[0.06]">
+    <header className="frosted sticky top-0 z-30 border-b border-border">
       <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-13">
         <Link
           href="/"
           className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
           aria-label={`${PRODUCT_NAME} home`}
-        >
-          {PRODUCT_NAME}
-        </Link>
+        ><Logo /></Link>
         <nav aria-label="Main" className="hidden flex-1 justify-center md:flex">
           <ul className="flex items-center gap-1">
             {links.map((link) => (

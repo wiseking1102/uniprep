@@ -56,7 +56,7 @@ export function StartAttempt({
 
   return (
     <div>
-      <Button onClick={start} disabled={pending} size={size} variant={variant}>
+      <Button onClick={start} loading={pending} size={size} variant={variant}>
         {pending ? "Starting" : label}
       </Button>
       {error ? <FieldError>{error}</FieldError> : null}

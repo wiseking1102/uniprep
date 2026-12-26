@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
+import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneAuth } from "./phone-auth";
 import { googleSignInAction } from "./actions";
 import type { AuthState } from "./actions";
@@ -36,7 +37,7 @@ export function AuthForm({ mode, action, next, oauthError = false }: Props) {
         <>
           <form action={googleAction} className="mt-6 space-y-2">
             {next ? <input type="hidden" name="next" value={next} /> : null}
-            <Button type="submit" size="lg" block variant="secondary" disabled={googlePending}>
+            <Button type="submit" size="lg" block variant="secondary" loading={googlePending}>
               {googlePending ? "Connecting to Google..." : "Continue with Google"}
             </Button>
             {googleState.error ? <FieldError>{googleState.error}</FieldError> : null}
@@ -47,8 +48,8 @@ export function AuthForm({ mode, action, next, oauthError = false }: Props) {
             <span className="h-px flex-1 bg-black/10" />
           </div>
           <div className="grid grid-cols-2 rounded-xl bg-page p-1" role="tablist" aria-label="Sign-in method">
-            <button type="button" role="tab" aria-selected={method === "email"} onClick={() => setMethod("email")} className={"min-h-10 rounded-lg text-sm font-medium transition-colors " + (method === "email" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Email</button>
-            <button type="button" role="tab" aria-selected={method === "phone"} onClick={() => setMethod("phone")} className={"min-h-10 rounded-lg text-sm font-medium transition-colors " + (method === "phone" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Phone number</button>
+            <button type="button" role="tab" aria-selected={method === "email"} onClick={() => setMethod("email")} className={"min-h-12 rounded-lg text-sm font-medium transition-colors " + (method === "email" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Email</button>
+            <button type="button" role="tab" aria-selected={method === "phone"} onClick={() => setMethod("phone")} className={"min-h-12 rounded-lg text-sm font-medium transition-colors " + (method === "phone" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Phone number</button>
           </div>
         </>
       ) : null}
@@ -59,10 +60,10 @@ export function AuthForm({ mode, action, next, oauthError = false }: Props) {
             <Label htmlFor="email" className="text-[0.9375rem]">Email</Label>
             <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required className="mt-1.5" />
           </div>
-          {mode !== "recover" ? <div><Label htmlFor="password" className="text-[0.9375rem]">{text.password}</Label><Input id="password" name="password" type="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} minLength={8} required className="mt-1.5" /></div> : null}
+          {mode !== "recover" ? <div><Label htmlFor="password" className="text-[0.9375rem]">{text.password}</Label><PasswordInput id="password" name="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} minLength={8} required className="mt-1.5" /></div> : null}
           {state.error ? <FieldError>{state.error}</FieldError> : null}
           {state.message ? <Notice tone="success">{state.message}</Notice> : null}
-          <Button type="submit" size="lg" block disabled={pending} className="mt-2">{pending ? "Working..." : text.submit}</Button>
+          <Button type="submit" size="lg" block loading={pending} className="mt-2">{pending ? "Working..." : text.submit}</Button>
         </form>
       )}
       <div className="mt-6 space-y-2.5 text-center text-[0.8125rem] text-ink-muted">

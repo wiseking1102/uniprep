@@ -18,7 +18,7 @@ export default function SubjectsPage() {
 
   return (
     <div>
-      <section className="bg-surface">
+      <section className="bg-primary-tint">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:py-24">
           <p className="text-[0.9375rem] font-semibold text-primary">
             UTME subject guide

@@ -10,10 +10,12 @@ export default function TermsPage() {
     <>
       <ReadingProgress />
       <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+        <header className="page-band" style={{ "--band": "var(--brand-night)" } as React.CSSProperties}>
         <p className="text-[0.9375rem] font-semibold text-primary">Legal</p>
         <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
           Terms of use
         </h1>
+        </header>
         <div className="mt-4">
           <Notice tone="warn" title="Draft for legal review">
             These terms are a draft. They will change after counsel reviews them.

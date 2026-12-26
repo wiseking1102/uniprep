@@ -51,7 +51,7 @@ export async function setUserBanAction(fd:FormData) {
 }
 export async function setRecoveryEmailAction(fd:FormData) {
  const {user,supabase}=await guard(["admin"]);const id=String(fd.get("user_id")??""),email=String(fd.get("recovery_email")??"").trim().toLowerCase();
- if(!id||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error("Enter a valid recovery email.");
+ if(!id||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error("Enter a valid recovery email.");
  const {data,error:authError}=await supabase.auth.admin.getUserById(id);if(authError||!data.user)throw new Error("User not found.");if(data.user.email?.toLowerCase()===email)throw new Error("Use a different email from the primary address.");
  const {error}=await supabase.from("user_recovery_contacts").upsert({user_id:id,email,verified_at:null,updated_by:user.id,updated_at:new Date().toISOString()});if(error)throw new Error(error.message);
  await audit(supabase,user.id,"user.recovery_contact_updated","user",id,id,{email,verified:false});revalidatePath("/admin/users");

@@ -45,6 +45,7 @@ const faqs = [
 export default function HelpPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <header className="page-band" style={{ "--band": "var(--cover-wine)" } as React.CSSProperties}>
       <p className="text-[0.9375rem] font-semibold text-primary">Support</p>
       <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
         Help
@@ -52,18 +53,19 @@ export default function HelpPage() {
       <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
         Short answers to the questions we get most.
       </p>
+      </header>
 
-      <dl className="mt-8 overflow-hidden rounded-[24px] bg-surface shadow-[var(--shadow-soft)]">
+      <div className="mt-8 space-y-3">
         {faqs.map((faq) => (
-          <div
-            key={faq.question}
-            className="border-b border-black/[0.06] px-6 py-5 last:border-b-0"
-          >
-            <dt className="text-base font-semibold text-ink">{faq.question}</dt>
-            <dd className="measure mt-2 text-ink-muted">{faq.answer}</dd>
-          </div>
+          <details key={faq.question} className="faq rounded-[18px] bg-surface shadow-[var(--shadow-soft)]">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <span aria-hidden="true" className="faq-sign text-2xl text-primary">+</span>
+            </summary>
+            <p className="measure px-6 pb-5 text-ink-muted">{faq.answer}</p>
+          </details>
         ))}
-      </dl>
+      </div>
 
       <p className="measure mt-8 text-sm text-ink-muted">
         Still stuck? Write to{" "}

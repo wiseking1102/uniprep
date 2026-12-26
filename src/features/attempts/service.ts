@@ -31,7 +31,7 @@ function shuffle<T>(input: T[]): T[] {
   return copy;
 }
 
-async function getActiveTemplate(preferredId?: string): Promise<TemplateRow | null> {
+async function getActiveTemplate(preferredId?: string, kind: "mock" | "diagnostic" = "mock"): Promise<TemplateRow | null> {
   const admin = createAdminSupabase();
   if (preferredId) {
     const { data } = await admin
@@ -50,9 +50,9 @@ async function getActiveTemplate(preferredId?: string): Promise<TemplateRow | nu
     .limit(10);
   const templates = (data ?? []) as TemplateRow[];
   return (
-    templates.find((template) => template.config?.sections?.length) ??
-    templates[0] ??
-    null
+    templates.find((template) =>
+      kind === "diagnostic" ? template.config?.per_subject : template.config?.sections?.length,
+    ) ?? null
   );
 }
 
@@ -97,8 +97,22 @@ export async function startAttempt(
     const subjects = (subjectData ?? []) as { id: string; code: string }[];
     const idByCode = new Map(subjects.map((subject) => [subject.code, subject.id]));
 
-    for (const section of template.config?.sections ?? []) {
-      const sid = idByCode.get(section.subject_code);
+    // Use the candidate's own four subjects, with the template's section sizes.
+    const sections = template.config?.sections ?? [];
+    const { data: chosen } = await admin
+      .from("user_subjects")
+      .select("subject_id")
+      .eq("user_id", userId);
+    const own = ((chosen ?? []) as { subject_id: string }[]).map((row) => row.subject_id);
+    const english = idByCode.get("ENG");
+    own.sort((a, b) => Number(b === english) - Number(a === english));
+    const plan = sections.map((section, index) => ({
+      sid: own.length === sections.length ? own[index] : idByCode.get(section.subject_code),
+      count: section.count,
+    }));
+
+    for (const section of plan) {
+      const sid = section.sid;
       if (!sid) continue;
       const { data } = await admin
         .from("questions")
@@ -111,7 +125,7 @@ export async function startAttempt(
       selected.push(...pool.slice(0, section.count));
     }
   } else if (mode === "diagnostic") {
-    const template = await getActiveTemplate(input.templateId);
+    const template = await getActiveTemplate(input.templateId, "diagnostic");
     const perSubject = template?.config?.per_subject ?? 2;
     templateId = template?.id ?? null;
     durationSeconds = template?.duration_seconds ?? 480;
@@ -183,7 +197,8 @@ export async function startAttempt(
     const pool = shuffle((data ?? []) as QuestionRow[]);
     const requested = input.count ?? 10;
     selected = pool.slice(0, requested);
-    durationSeconds = Math.max(120, 90 * Math.max(1, selected.length));
+    // Practice shows no timer, so it must not expire in the middle of a set.
+    durationSeconds = 24 * 60 * 60;
     topicId = input.topicId ?? null;
     configSnapshot = { count: selected.length, topicId };
   }

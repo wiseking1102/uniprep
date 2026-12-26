@@ -1,0 +1,59 @@
+/* CSS 3D books. No WebGL, so it stays light on low-end phones.
+   --p is scroll progress (0 to 1) set by ScrollScene. */
+.scene { perspective: 1200px; }
+.preserve { transform-style: preserve-3d; }
+
+.book { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
+.book > * { position: absolute; }
+.book-front, .book-back { inset: 0; background: var(--cover); border-radius: 3px 9px 9px 3px; backface-visibility: hidden; }
+.book-front { transform: translateZ(calc(var(--d) / 2)); box-shadow: inset 9px 0 0 rgb(0 0 0 / 0.18); }
+.book-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.book-spine { top: 0; left: calc(var(--d) / -2); width: var(--d); height: var(--h); background: var(--cover); filter: brightness(0.72); transform: rotateY(-90deg); }
+.book-fore, .book-top, .book-bottom { background: repeating-linear-gradient(90deg, var(--paper) 0 2px, var(--paper-edge) 2px 3px); }
+.book-fore { top: 3px; left: calc(var(--w) - var(--d) / 2 - 3px); width: var(--d); height: calc(var(--h) - 6px); transform: rotateY(90deg); }
+.book-top, .book-bottom { left: 0; width: calc(var(--w) - 3px); height: var(--d); background: repeating-linear-gradient(0deg, var(--paper) 0 2px, var(--paper-edge) 2px 3px); }
+.book-top { top: calc(var(--d) / -2 + 3px); transform: rotateX(90deg); }
+.book-bottom { top: calc(var(--h) - var(--d) / 2 - 3px); transform: rotateX(-90deg); }
+
+/* Hero stage */
+.stage { position: relative; height: 26rem; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--ty, 0) * -7deg + var(--p, 0) * 14deg)) rotateY(calc(var(--tx, 0) * 10deg - var(--p, 0) * 24deg));
+  transition: transform 180ms linear; }
+.float { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translate3d(calc(var(--x) * (1 + var(--p, 0) * 0.7)), calc(var(--y) * (1 + var(--p, 0) * 0.5)), var(--z))
+    rotateY(calc(var(--ry) + var(--p, 0) * var(--spin))) rotateZ(var(--rz)); }
+.bob { transform-style: preserve-3d; animation: bob 7s ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+@keyframes bob { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+@media (max-width: 639px) { .stage { height: 22rem; zoom: 0.82; } }
+
+/* Page-turning story */
+.story { height: 320vh; }
+.story-pin { position: sticky; top: 3rem; height: calc(100svh - 3rem); overflow: clip; display: grid; place-items: center; }
+.leaf { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  transform: rotateY(calc(clamp(0, (var(--p, 0) - var(--from)) * 4, 1) * -180deg)); }
+.leaf > * { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 4px 18px 18px 4px; }
+.leaf-back { transform: rotateY(180deg); border-radius: 18px 4px 4px 18px; }
+
+/* Bookshelf */
+.spine-book { writing-mode: vertical-rl; transform-origin: bottom center; transition: transform 320ms var(--ease-out); }
+.spine-book:hover, .spine-book:focus-visible { transform: translateY(-14px) rotateY(-18deg) scale(1.04); }
+
+/* Rise into view. The finished state is the default. */
+@supports (animation-timeline: view()) {
+  .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  @keyframes rise { from { opacity: 0.2; transform: perspective(900px) rotateX(14deg) translateY(40px); } to { opacity: 1; transform: none; } }
+}
+
+/* Reduced motion and short screens: everything sits still and stacks. */
+@media (prefers-reduced-motion: reduce), (max-height: 560px) {
+  .story { height: auto; }
+  .story-pin { position: static; height: auto; padding-block: 4rem; }
+  .story-book { height: auto !important; }
+  .leaf { position: static; transform: none; margin-bottom: 1rem; }
+  .leaf > * { position: static; }
+  .leaf-back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage { transform: none; }
+  .bob, .rise { animation: none !important; }
+}

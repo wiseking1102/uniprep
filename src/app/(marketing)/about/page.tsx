@@ -6,6 +6,7 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <header className="page-band" style={{ "--band": "var(--cover-plum)" } as React.CSSProperties}>
       <p className="text-[0.9375rem] font-semibold text-primary">About</p>
       <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
         About {PRODUCT_NAME}
@@ -16,6 +17,7 @@ export default function AboutPage() {
         candidates practise with a paper booklet, then meet a computer screen for
         the first time in the hall.
       </p>
+      </header>
 
       <section className="mt-10 rounded-[24px] bg-surface p-7 shadow-[var(--shadow-soft)]">
         <h2 className="text-[1.5rem] tracking-[-0.025em]">What we care about</h2>

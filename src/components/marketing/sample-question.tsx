@@ -65,6 +65,7 @@ export function SampleQuestionMoment({
                       key={option.key}
                       type="button"
                       aria-pressed={isSelected}
+                      data-result={showCorrectness && isSelected ? (option.correct ? "right" : "wrong") : undefined}
                       onClick={() => {
                         setSelected(option.key);
                         setStage(2);

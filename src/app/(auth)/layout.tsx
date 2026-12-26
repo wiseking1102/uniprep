@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { INDEPENDENCE_NOTICE, PRODUCT_NAME } from "@/config/brand";
+import { Logo } from "@/components/brand/logo";
+import { INDEPENDENCE_NOTICE } from "@/config/brand";
 
 export default function AuthLayout({
   children,
@@ -7,15 +8,13 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-page">
-      <header className="frosted sticky top-0 z-30 border-b border-black/[0.06]">
+    <div className="flex min-h-dvh flex-col bg-primary-tint">
+      <header className="frosted sticky top-0 z-30 border-b-4 border-[var(--cover-amber)]">
         <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-center px-5 sm:h-13">
           <Link
             href="/"
             className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
-          >
-            {PRODUCT_NAME}
-          </Link>
+          ><Logo /></Link>
         </div>
       </header>
       <main

@@ -33,6 +33,7 @@ export default function HowItWorksPage() {
     <>
       <ReadingProgress />
       <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+        <header className="page-band" style={{ "--band": "var(--cover-blue)" } as React.CSSProperties}>
         <p className="text-[0.9375rem] font-semibold text-primary">Guide</p>
         <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
           How it works
@@ -41,6 +42,7 @@ export default function HowItWorksPage() {
           Four steps, from your first sample question to a study list that
           changes as you improve.
         </p>
+        </header>
 
         <ol className="mt-12 space-y-6">
           {steps.map((step) => (

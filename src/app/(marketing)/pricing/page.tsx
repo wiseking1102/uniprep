@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "Pricing" };
 export default function PricingPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <header className="page-band" style={{ "--band": "var(--cover-teal)" } as React.CSSProperties}>
       <p className="text-[0.9375rem] font-semibold text-primary">Pricing</p>
       <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
         Simple and honest
@@ -17,6 +18,7 @@ export default function PricingPage() {
         Practice samples are free. A one-time season pass is planned for the
         full question bank, mocks and review tools.
       </p>
+      </header>
 
       <div className="mt-8 rounded-[24px] bg-surface p-7 shadow-[var(--shadow-soft)] sm:p-9">
         <h2 className="text-[1.5rem] tracking-[-0.025em]">Season pass</h2>

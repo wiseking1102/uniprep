@@ -13,7 +13,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-2xl space-y-10">
-      <header>
+      <header className="page-band" style={{ "--band": "var(--cover-blue)" } as React.CSSProperties}>
         <p className="text-[0.9375rem] font-semibold text-primary">Account</p>
         <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem]">
           Your profile

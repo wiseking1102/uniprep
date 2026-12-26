@@ -109,21 +109,21 @@ export default async function DashboardPage({
       </header>
 
       {primary ? (
-        <section className="panel p-7 sm:p-9">
-          <p className="text-[0.9375rem] font-semibold text-primary">
+        <section className="rounded-[18px] bg-brand-deep p-7 text-white sm:p-9">
+          <p className="text-[0.9375rem] font-semibold text-[var(--cover-amber)]">
             Recommended now
           </p>
           <h2 className="mt-2 text-[1.75rem] leading-[1.12] tracking-[-0.03em] sm:text-[2.125rem]">
             {primary.title}
           </h2>
-          <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
+          <p className="measure mt-3 text-[1.0625rem] text-brand-mist">
             {primary.description}
           </p>
-          <p className="mt-3 text-[0.8125rem] text-ink-muted">
+          <p className="mt-3 text-[0.8125rem] text-brand-mist">
             Why: {primary.reason}
           </p>
           <div className="mt-6">
-            <ButtonLink href={primary.href} size="lg">
+            <ButtonLink href={primary.href} size="lg" variant="accent">
               {ctaLabel}
             </ButtonLink>
           </div>

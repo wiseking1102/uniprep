@@ -13,6 +13,7 @@ export default async function OnboardingPage() {
   }
   return (
     <div className="max-w-2xl">
+      <header className="page-band" style={{ "--band": "var(--cover-blue)" } as React.CSSProperties}>
       <p className="text-[0.9375rem] font-semibold text-primary">
         Set up
       </p>
@@ -23,6 +24,7 @@ export default async function OnboardingPage() {
         Pick the four subjects you plan to sit. You can change them later in your
         profile. English is part of every UTME paper, so we add it for you.
       </p>
+      </header>
       <OnboardingForm
         subjects={subjects.map((subject) => ({
           id: subject.id,

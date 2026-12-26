@@ -150,7 +150,7 @@ export async function recoverAction(
   try {
     const supabase = await createServerSupabase();
     const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-      redirectTo: `${siteUrl}/auth/callback?next=%2Fsign-in`,
+      redirectTo: `${siteUrl}/auth/callback?next=%2Fupdate-password`,
     });
     if (error) return { error: authErrorMessage(error) };
   } catch (error) {
@@ -162,6 +162,22 @@ export async function recoverAction(
     message:
       "If an account exists for that email, a recovery link is on its way. The link expires in one hour.",
   };
+}
+
+export async function updatePasswordAction(
+  _prev: AuthState,
+  formData: FormData,
+): Promise<AuthState> {
+  const password = String(formData.get("password") ?? "");
+  if (password.length < 8 || password.length > 128) {
+    return { error: "Use a password of at least 8 characters." };
+  }
+  const supabase = await createServerSupabase();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    return { error: "We could not change the password. Request a new recovery link and try again." };
+  }
+  redirect("/dashboard");
 }
 
 export async function signOutAction() {

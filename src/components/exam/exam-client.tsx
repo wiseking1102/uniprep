@@ -171,14 +171,14 @@ export function ExamClient({
         }
 
         if (response.status === 409) {
-          const data = (await response.json()) as { reason?: string };
-          if (data.reason === "expired") {
-            expiredRef.current = true;
-            setSubmitError("Time is up. Submitting your paper now.");
-            submitRef.current();
-          }
-          // Keep the item queued; the server will not accept it now.
-          failedNetwork = true;
+          // The paper is closed, so these writes can never be accepted. Clear
+          // them, otherwise they block the final submit forever.
+          const closed = queueRef.current;
+          queueRef.current = [];
+          await Promise.all(closed.map((queued) => deleteQueuedAnswer(queued.id).catch(() => undefined)));
+          expiredRef.current = true;
+          setSubmitError("This paper is closed. Submitting your saved answers now.");
+          submitRef.current();
           break;
         }
 
@@ -482,7 +482,8 @@ export function ExamClient({
               }}
             />
           </div>
-          <div className="flex items-center gap-3 pb-1">\n            <ExamCalculator />
+          <div className="flex items-center gap-3 pb-1">
+            <ExamCalculator />
             <p aria-live="off" className="text-[0.8125rem] font-medium text-white/90">
               <span className="sr-only">Save status: </span>
               {saveLabel}
@@ -616,7 +617,7 @@ export function ExamClient({
                 </div>
               ) : null}
 
-              <div className="measure mt-6 flex flex-wrap items-center gap-3">
+              <div className="measure mt-6 flex flex-wrap items-center gap-3 max-md:[&>button:not([aria-pressed])]:hidden">
                 <Button
                   variant="secondary"
                   onClick={() => goToIndex(currentIndex - 1)}
@@ -684,18 +685,26 @@ export function ExamClient({
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Button
             variant="secondary"
-            onClick={() => setDialogOpen(true)}
-            className="flex-1"
+            onClick={() => goToIndex(currentIndex - 1)}
+            disabled={currentIndex === 0}
+            className="min-h-12 flex-1 px-3"
           >
-            Submit exam
+            Previous
           </Button>
           <Button
             variant="secondary"
             onClick={() => setMapOpen(true)}
-            className="flex-1"
+            className="min-h-12 flex-1 px-3"
             aria-haspopup="dialog"
           >
-            Question map
+            {answeredCount}/{questions.length} map
+          </Button>
+          <Button
+            onClick={() => goToIndex(currentIndex + 1)}
+            disabled={currentIndex === questions.length - 1}
+            className="min-h-12 flex-1 px-3"
+          >
+            Next
           </Button>
         </div>
       </div>
@@ -753,6 +762,9 @@ export function ExamClient({
                 currentPosition={current?.position ?? 0}
                 onJump={goToPosition}
               />
+              <Button block className="mt-4 min-h-12" onClick={() => { setMapOpen(false); setDialogOpen(true); }}>
+                Submit exam
+              </Button>
             </div>
           </div>
         </div>
